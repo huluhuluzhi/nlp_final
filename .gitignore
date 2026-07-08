@@ -1,0 +1,44 @@
+# Local Codex / workspace state
+.agents/
+.codex/
+
+# Secrets and virtual environments
+.env
+**/.env
+!**/.env.example
+.venv/
+venv/
+**/.venv/
+**/venv/
+
+# Python caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+**/.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated runtime outputs
+svg_animation_agent/outputs/**
+!svg_animation_agent/outputs/
+!svg_animation_agent/outputs/**/
+!svg_animation_agent/outputs/**/.gitkeep
+
+# Temporary cleanup reports
+cleanup_deleted_files*.txt
+cleanup_deleted_files*.log
+
+# Editor / OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Large local report exports generated during drafting
+svg_animation_agent/docs/*.pdf

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ spec.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ spec.title }}</title>
+  <style>
+    :root{--primary:{{ spec.theme.primary_color }};--accent:{{ spec.theme.accent_color }};--bg:{{ spec.theme.background }}}
+    *{box-sizing:border-box}body{margin:0;background:#E5DFD2;color:#1A1A1A;font-family:Inter,"Noto Sans SC","Microsoft YaHei",Arial,sans-serif}
+    .page{width:min(1500px,calc(100% - 24px));margin:20px auto;background:#EFEAE0;border:1.5px solid #1A1A1A;border-radius:16px;overflow:hidden}
+    header{padding:26px 42px 12px;border-bottom:1px solid #B9B1A5}
+    h1{margin:0;font:800 34px/1.2 "Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,Georgia,serif;letter-spacing:-.015em}.subtitle{margin:8px 0 0;color:#5C5852;font-size:14px}.canvas-wrap{padding:0;overflow-x:auto}
+    svg{display:block;width:100%;min-width:900px;height:auto;background:#EFEAE0}.anim-target{opacity:1;transform-origin:center;pointer-events:auto}.edge-line{fill:none;stroke-dashoffset:0}
+    [data-final-width]{transition:width .9s cubic-bezier(.2,.8,.2,1)}.small-label{fill:#64748b;font-size:11px}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 42px 18px}
+    button{appearance:none;border:1.2px solid #1A1A1A;background:#EFEAE0;color:#1A1A1A;padding:9px 16px;border-radius:8px;font-weight:650;cursor:pointer}button:hover{border-color:#CD6F47;color:#CD6F47}button.primary{background:#CD6F47;color:#EFEAE0;border-color:#CD6F47}button:disabled{opacity:.45;cursor:not-allowed}
+    .explanation{min-height:55px;margin:0 42px 17px;padding:13px 17px;background:#E5DFD2;border-left:4px solid #CD6F47;border-radius:6px;color:#1A1A1A;line-height:1.6}.summary{margin:0 42px 18px;color:#5C5852;font-size:13px}
+    .debug-panel{display:flex;gap:7px 15px;flex-wrap:wrap;padding:12px 42px;background:#E5DFD2;border-top:1px solid #B9B1A5;color:#5C5852;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.debug-panel span{white-space:nowrap}
+    #tooltip{position:fixed;z-index:20;max-width:300px;padding:9px 12px;background:#1A1A1A;color:#EFEAE0;border-radius:6px;font-size:12px;line-height:1.5;pointer-events:none;opacity:0;transform:translate(10px,10px);transition:opacity .12s}.screenshot-mode .controls{display:none}
+    {% include "animation_library.css" %}
+  </style>
+</head>
+<body class="static-full">
+<main class="page style-{{ spec.visual.template_style }}">
+  <header><h1>{{ spec.title }}</h1><p class="subtitle">{{ spec.subtitle }}</p></header>
+  <div class="canvas-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {{ width }} {{ height }}" role="img" aria-labelledby="svgTitle svgDesc">
+      <title id="svgTitle">{{ spec.title }}</title><desc id="svgDesc">{{ spec.subtitle }}。{{ spec.summary }}</desc>
+      <defs>
+        <marker id="arrowhead" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="{{ spec.theme.primary_color }}"/></marker>
+      </defs>
+      {% if background_path %}<image id="diagram-background" data-background-mode="{{ background_mode }}" href="{{ background_path }}" x="0" y="0" width="{{ width }}" height="{{ height }}" opacity="{{ background_opacity }}" preserveAspectRatio="xMidYMid slice"/>{% else %}<rect id="diagram-background" data-background-mode="none" x="0" y="0" width="{{ width }}" height="{{ height }}" fill="#EFEAE0"/>{% endif %}
+      {% block svg_content %}{% endblock %}
+    </svg>
+  </div>
+  <div class="controls">
+    <button id="demoBtn" class="primary" type="button">播放演示</button><button id="nextBtn" type="button">下一步</button><button id="autoBtn" type="button">自动播放</button><button id="resetBtn" type="button">查看完整图</button><span id="progress" class="small-label">0 / {{ spec.animation_plan|length }}</span>
+  </div>
+  <div id="explanation" class="explanation" aria-live="polite">点击“下一步”开始讲解。</div>
+  <p class="summary"><strong>总结：</strong>{{ spec.summary }}</p>
+  <footer class="debug-panel">
+    <span>diagram_type={{ spec.diagram_type }}</span><span>layout_strategy={{ spec.layout.strategy }}</span><span>template_style={{ spec.visual.template_style }}</span><span>composition={{ spec.infographic_plan.composition_type }}</span><span>scene={{ spec.infographic_plan.scene_key }}</span><span>background_mode={{ background_mode }}</span><span>items={{ content_count }}</span><span>stages={{ spec.animation_plan|length }}</span><span>generation_mode={{ generation_mode }}</span><span>screenshot={{ screenshot_path or 'disabled' }}</span><span>validation={{ validation_status }}</span>
+  </footer>
+</main>
+<div id="tooltip"></div>
+<script>
+const animationConfig={{ animation_json|safe }};
+{% include "animation_library.js" %}
+initInfographicAnimation(animationConfig,{{ autoplay_interval }});
+</script>
+</body>
+</html>

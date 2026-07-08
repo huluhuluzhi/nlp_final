@@ -1,0 +1,19 @@
+{% extends "base.html.j2" %}
+{% block svg_content %}
+  <text x="55" y="72" fill="{{ spec.theme.primary_color }}" font-size="12" font-weight="750" letter-spacing="2">{{ strategy|upper|replace('_',' ') }}</text>
+  {% if strategy == 'swimlane' %}<rect x="55" y="135" width="{{ width-110 }}" height="190" rx="22" fill="#eff6ff" opacity=".38"/><rect x="55" y="353" width="{{ width-110 }}" height="190" rx="22" fill="#fff7ed" opacity=".35"/>{% endif %}
+  {% for edge in layout_edges %}
+  <g id="{{ edge.id }}" class="anim-target effect-path_draw" data-role="edge" data-tooltip="{{ edge.obj.label or '进入下一阶段' }}">
+    <path class="edge-line" d="{{ edge.path }}" stroke="{{ spec.theme.primary_color }}" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrowhead)" {% if spec.visual.connector_style == 'dashed' %}stroke-dasharray="7 6"{% endif %}/>
+    {% if edge.obj.label %}<text x="{{ edge.label_x }}" y="{{ edge.label_y }}" text-anchor="middle" class="small-label">{{ edge.obj.label }}</text>{% endif %}
+  </g>{% endfor %}
+  {% for node in layout_nodes %}
+  <g id="{{ node.obj.id }}" class="anim-target effect-fade_in" data-role="node" data-bbox="{{ node.x }},{{ node.y }},{{ node.w }},{{ node.h }}" data-tooltip="{{ node.obj.description }}">
+    <rect class="node-card" x="{{ node.x }}" y="{{ node.y }}" width="{{ node.w }}" height="{{ node.h }}" rx="{{ node.h/2 if spec.visual.shape_style == 'pill' else 18 }}"/>
+    <rect x="{{ node.x }}" y="{{ node.y }}" width="7" height="{{ node.h }}" rx="3.5" fill="{{ spec.theme.accent_color if loop.index is even else spec.theme.primary_color }}"/>
+    <circle cx="{{ node.x+24 }}" cy="{{ node.y+24 }}" r="13" fill="{{ spec.theme.primary_color }}"/><text x="{{ node.x+24 }}" y="{{ node.y+28 }}" text-anchor="middle" fill="white" font-size="10" font-weight="750">{{ node.number }}</text>
+    <text x="{{ node.x+48 }}" y="{{ node.y+31 }}" class="small-label">STAGE {{ '%02d'|format(node.number) }}</text>
+    <text x="{{ node.x+node.w/2 }}" y="{{ node.y+67 }}" text-anchor="middle" class="title-text">{% for line in node.label_lines %}<tspan x="{{ node.x+node.w/2 }}" dy="{{ 0 if loop.first else 21 }}">{{ line }}</tspan>{% endfor %}</text>
+    <text x="{{ node.x+node.w/2 }}" y="{{ node.y+102+(node.label_lines|length-1)*21 }}" text-anchor="middle" class="caption-text">{% for line in node.desc_lines %}<tspan x="{{ node.x+node.w/2 }}" dy="{{ 0 if loop.first else 15 }}">{{ line }}</tspan>{% endfor %}</text>
+  </g>{% endfor %}
+{% endblock %}

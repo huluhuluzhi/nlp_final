@@ -1,0 +1,36 @@
+{
+  "diagram_type": "flowchart",
+  "title": "从咖啡豆到一杯咖啡",
+  "subtitle": "咖啡生产链的五个核心阶段",
+  "language": "zh",
+  "theme": {"style": "clean_academic", "primary_color": "#2563eb", "accent_color": "#f97316", "background": "#ffffff"},
+  "nodes": [
+    {"id": "planting", "label": "种植", "description": "咖啡树生长并结出咖啡果", "icon_prompt": "coffee plant"},
+    {"id": "picking", "label": "采摘", "description": "挑选成熟的红色咖啡果", "icon_prompt": "picking coffee cherries"},
+    {"id": "roasting", "label": "烘焙", "description": "加热生豆以形成风味和香气", "icon_prompt": "roasting coffee beans"},
+    {"id": "grinding", "label": "研磨", "description": "将烘焙豆研磨成合适颗粒", "icon_prompt": "coffee grinder"},
+    {"id": "brewing", "label": "冲煮", "description": "用热水萃取风味得到咖啡", "icon_prompt": "brewing coffee cup"}
+  ],
+  "edges": [
+    {"source": "planting", "target": "picking", "label": "成熟后"},
+    {"source": "picking", "target": "roasting", "label": "处理生豆"},
+    {"source": "roasting", "target": "grinding", "label": "冷却后"},
+    {"source": "grinding", "target": "brewing", "label": "加入热水"}
+  ],
+  "timeline_events": [], "ratio_items": [], "concept_blocks": [],
+  "animation_plan": [
+    {"stage": 1, "target_id": "planting", "effect": "fade_in", "duration": 0.6, "explanation": "首先种植咖啡树，等待果实成熟。"},
+    {"stage": 2, "target_id": "edge_planting_picking", "effect": "draw_line", "duration": 0.5, "explanation": "成熟的咖啡果进入采摘环节。"},
+    {"stage": 3, "target_id": "picking", "effect": "fade_in", "duration": 0.6, "explanation": "采摘并筛选成熟咖啡果。"},
+    {"stage": 4, "target_id": "edge_picking_roasting", "effect": "draw_line", "duration": 0.5, "explanation": "处理得到的生豆被送去烘焙。"},
+    {"stage": 5, "target_id": "roasting", "effect": "fade_in", "duration": 0.6, "explanation": "烘焙促成咖啡的香气与风味。"},
+    {"stage": 6, "target_id": "edge_roasting_grinding", "effect": "draw_line", "duration": 0.5, "explanation": "烘焙豆冷却后进入研磨。"},
+    {"stage": 7, "target_id": "grinding", "effect": "fade_in", "duration": 0.6, "explanation": "研磨粒度会影响萃取速度。"},
+    {"stage": 8, "target_id": "edge_grinding_brewing", "effect": "draw_line", "duration": 0.5, "explanation": "咖啡粉准备进入最后的冲煮阶段。"},
+    {"stage": 9, "target_id": "brewing", "effect": "pop_in", "duration": 0.6, "explanation": "热水萃取后得到一杯咖啡。"}
+  ],
+  "interaction": {"mode": "step_click", "enable_hover": true, "enable_autoplay": true},
+  "layout": {"strategy": "curved_flow", "density": "normal", "avoid_overlap": true, "canvas_width": 1200, "canvas_height": 700},
+  "visual": {"template_style": "modern_card", "shape_style": "mixed", "connector_style": "curved", "background_mode": "fallback", "decoration_level": "medium"},
+  "summary": "咖啡从种植到冲煮，经历原料生产、风味形成和萃取三个层面的加工。"
+}

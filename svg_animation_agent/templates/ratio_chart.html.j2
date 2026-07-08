@@ -1,0 +1,24 @@
+{% extends "base.html.j2" %}
+{% block svg_content %}
+  <text x="55" y="72" fill="{{ spec.theme.primary_color }}" font-size="12" font-weight="750" letter-spacing="2">RATIO COMPARISON · {{ 'LOG VISUAL HINT' if use_log_hint else 'LINEAR SCALE' }}</text>
+  {% if strategy == 'proportional_cards' %}
+    {% for item in layout_items %}
+    <g id="{{ item.obj.id }}" class="anim-target effect-fade_in" data-role="ratio" data-bbox="{{ item.x }},{{ item.y }},{{ item.w }},{{ item.h }}" data-tooltip="{{ item.obj.description }}">
+      <rect class="node-card" x="{{ item.x }}" y="{{ item.y }}" width="{{ item.w }}" height="{{ item.h }}" rx="20"/>
+      <circle cx="{{ item.x+30 }}" cy="{{ item.y+30 }}" r="8" fill="{{ spec.theme.accent_color }}"/><text x="{{ item.x+48 }}" y="{{ item.y+35 }}" class="small-label">RATIO ITEM {{ loop.index }}</text>
+      <text x="{{ item.x+item.w/2 }}" y="{{ item.y+86 }}" text-anchor="middle" class="title-text">{% for line in item.label_lines %}<tspan x="{{ item.x+item.w/2 }}" dy="{{ 0 if loop.first else 20 }}">{{ line }}</tspan>{% endfor %}</text>
+      <text x="{{ item.x+item.w/2 }}" y="{{ item.y+145 }}" text-anchor="middle" fill="{{ spec.theme.primary_color }}" font-size="38" font-weight="850">{{ item.obj.value|int if item.obj.value == item.obj.value|int else item.obj.value }}</text>
+      <rect x="{{ item.x+24 }}" y="{{ item.y+190 }}" width="{{ item.w-48 }}" height="18" rx="9" fill="#e2e8f0"/><rect x="{{ item.x+24 }}" y="{{ item.y+190 }}" width="0" data-final-width="{{ item.bar_width }}" height="18" rx="9" fill="url(#barGradient)"/>
+    </g>{% endfor %}
+  {% else %}
+    <line x1="285" y1="150" x2="285" y2="590" stroke="#cbd5e1" stroke-width="2"/>
+    {% for item in layout_items %}
+    <g id="{{ item.obj.id }}" class="anim-target effect-fade_in" data-role="ratio" data-bbox="{{ item.x-190 }},{{ item.y }},{{ item.w+190 }},{{ item.h }}" data-tooltip="{{ item.obj.description }}">
+      <text x="260" y="{{ item.y+34 }}" text-anchor="end" class="title-text">{{ item.obj.short_label or item.obj.label }}</text>
+      <rect x="285" y="{{ item.y }}" width="720" height="50" rx="13" fill="#e9eef5"/><rect x="285" y="{{ item.y }}" width="0" data-final-width="{{ item.bar_width }}" height="50" rx="13" fill="url(#barGradient)"/>
+      <rect x="{{ 300+item.bar_width }}" y="{{ item.y+8 }}" width="62" height="34" rx="17" fill="white" stroke="#dbeafe"/><text x="{{ 331+item.bar_width }}" y="{{ item.y+31 }}" text-anchor="middle" fill="{{ spec.theme.primary_color }}" font-size="16" font-weight="850">{{ item.obj.value|int if item.obj.value == item.obj.value|int else item.obj.value }}</text>
+      <text x="285" y="{{ item.y+75 }}" class="small-label">{{ item.obj.description|truncate(72) }}</text>
+    </g>{% endfor %}
+  {% endif %}
+  {% if use_log_hint %}<text x="{{ width/2 }}" y="640" text-anchor="middle" class="small-label">视觉长度采用 log(1+value) 提示以保留小值可见性；标签显示真实比例数值。</text>{% endif %}
+{% endblock %}

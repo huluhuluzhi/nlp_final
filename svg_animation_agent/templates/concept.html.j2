@@ -1,0 +1,34 @@
+{% extends "base.html.j2" %}
+{% block svg_content %}
+  <text x="55" y="72" fill="{{ spec.theme.primary_color }}" font-size="12" font-weight="750" letter-spacing="2">{{ strategy|upper|replace('_',' ') }}</text>
+  {% if strategy == 'semantic_space' %}
+    <line x1="90" y1="610" x2="1110" y2="610" stroke="#94a3b8" stroke-opacity=".38" marker-end="url(#arrowhead)"/><line x1="90" y1="610" x2="90" y2="110" stroke="#94a3b8" stroke-opacity=".38" marker-end="url(#arrowhead)"/>
+    <text x="1060" y="638" class="small-label">语义维度 A</text><text x="45" y="125" class="small-label" transform="rotate(-90 45 125)">语义维度 B</text>
+    <ellipse cx="285" cy="265" rx="150" ry="105" fill="#dbeafe" opacity=".24" stroke="#60a5fa" stroke-dasharray="7 7"/>
+    <ellipse cx="840" cy="275" rx="165" ry="115" fill="#ede9fe" opacity=".28" stroke="#a78bfa" stroke-dasharray="7 7"/>
+    {% for x,y in [(220,230),(250,290),(315,245),(790,230),(850,305),(900,250),(525,370),(610,320)] %}<circle cx="{{ x }}" cy="{{ y }}" r="7" fill="{{ spec.theme.primary_color }}" opacity=".30"/>{% endfor %}
+    <path d="M 390 340 C 500 285, 620 290, 715 345" fill="none" stroke="{{ spec.theme.accent_color }}" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowhead)"/>
+  {% elif strategy == 'radial' %}
+    <circle cx="{{ width/2 }}" cy="{{ height/2 }}" r="91" fill="{{ spec.theme.primary_color }}" opacity=".10"/><circle cx="{{ width/2 }}" cy="{{ height/2 }}" r="65" fill="white" stroke="{{ spec.theme.primary_color }}" stroke-width="2"/>
+    <text x="{{ width/2 }}" y="{{ height/2-5 }}" text-anchor="middle" class="title-text">核心概念</text><text x="{{ width/2 }}" y="{{ height/2+22 }}" text-anchor="middle" class="small-label">{{ spec.title|truncate(18) }}</text>
+  {% elif strategy == 'swimlane' %}
+    <rect x="55" y="105" width="{{ width-110 }}" height="220" rx="22" fill="#dbeafe" opacity=".34" stroke="{{ spec.theme.primary_color }}" stroke-opacity=".12"/>
+    <rect x="55" y="390" width="{{ width-110 }}" height="220" rx="22" fill="#fff7ed" opacity=".42" stroke="{{ spec.theme.accent_color }}" stroke-opacity=".14"/>
+    <text x="76" y="133" fill="{{ spec.theme.primary_color }}" font-size="12" font-weight="800" letter-spacing="1.5">训练阶段</text>
+    <text x="76" y="418" fill="{{ spec.theme.accent_color }}" font-size="12" font-weight="800" letter-spacing="1.5">推理阶段</text>
+  {% endif %}
+  {% for connector in connectors %}
+    {% if connector.animated %}<g id="{{ connector.id }}" class="anim-target effect-fade_in" data-role="edge" data-tooltip="{{ connector.label or '概念关系' }}">{% endif %}
+    <path d="{{ connector.path }}" class="{{ 'edge-line' if connector.animated else '' }}" fill="none" stroke="{{ spec.theme.primary_color }}" stroke-width="2" stroke-opacity=".52" {% if connector.dashed %}stroke-dasharray="7 6"{% endif %} marker-end="url(#arrowhead)"/>
+    {% if connector.animated %}</g>{% endif %}
+  {% endfor %}
+  {% for block in layout_blocks %}
+  <g id="{{ block.obj.id }}" class="anim-target effect-{{ 'pop_in' if loop.index is even else 'fade_in' }}" data-role="concept" data-bbox="{{ block.x }},{{ block.y }},{{ block.w }},{{ block.h }}" data-tooltip="{{ block.obj.description }}">
+    {% if strategy == 'semantic_space' %}<circle cx="{{ block.x+22 }}" cy="{{ block.y+22 }}" r="10" fill="{{ spec.theme.accent_color }}"/><line x1="{{ block.x+22 }}" y1="{{ block.y+32 }}" x2="{{ block.x+block.w/2 }}" y2="{{ block.y+block.h/2 }}" stroke="{{ spec.theme.accent_color }}" stroke-opacity=".4"/>{% endif %}
+    <rect class="node-card" x="{{ block.x }}" y="{{ block.y }}" width="{{ block.w }}" height="{{ block.h }}" rx="{{ 28 if spec.visual.shape_style == 'pill' else 17 }}"/>
+    <circle cx="{{ block.x+28 }}" cy="{{ block.y+28 }}" r="15" fill="{{ spec.theme.primary_color }}" opacity=".12"/><text x="{{ block.x+28 }}" y="{{ block.y+32 }}" text-anchor="middle" fill="{{ spec.theme.primary_color }}" font-size="10" font-weight="800">{{ block.number }}</text>
+    <text x="{{ block.x+55 }}" y="{{ block.y+33 }}" class="small-label">CONCEPT</text>
+    <text x="{{ block.x+block.w/2 }}" y="{{ block.y+65 }}" text-anchor="middle" class="title-text">{% for line in block.label_lines %}<tspan x="{{ block.x+block.w/2 }}" dy="{{ 0 if loop.first else 20 }}">{{ line }}</tspan>{% endfor %}</text>
+    <text x="{{ block.x+block.w/2 }}" y="{{ block.y+99+(block.label_lines|length-1)*20 }}" text-anchor="middle" class="caption-text">{% for line in block.desc_lines %}<tspan x="{{ block.x+block.w/2 }}" dy="{{ 0 if loop.first else 15 }}">{{ line }}</tspan>{% endfor %}</text>
+  </g>{% endfor %}
+{% endblock %}

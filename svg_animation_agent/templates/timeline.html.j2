@@ -1,0 +1,15 @@
+{% extends "base.html.j2" %}
+{% block svg_content %}
+  <text x="55" y="72" fill="{{ spec.theme.primary_color }}" font-size="12" font-weight="750" letter-spacing="2">HISTORICAL TIMELINE</text>
+  <line x1="70" y1="{{ line_y }}" x2="{{ width-70 }}" y2="{{ line_y }}" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+  {% for event in layout_events %}
+  <g id="{{ event.obj.id }}" class="anim-target effect-pop_in" data-role="event" data-bbox="{{ event.x }},{{ event.card_y }},{{ event.w }},{{ event.h }}" data-tooltip="{{ event.obj.description }}">
+    <line x1="{{ event.center_x }}" y1="{{ line_y }}" x2="{{ event.center_x }}" y2="{{ event.card_y+event.h if event.top else event.card_y }}" stroke="{{ spec.theme.primary_color }}" stroke-width="2" stroke-dasharray="4 5"/>
+    <circle cx="{{ event.center_x }}" cy="{{ line_y }}" r="13" fill="white" stroke="{{ spec.theme.primary_color }}" stroke-width="5"/>
+    <rect class="node-card" x="{{ event.x }}" y="{{ event.card_y }}" width="{{ event.w }}" height="{{ event.h }}" rx="17"/>
+    <rect x="{{ event.x+17 }}" y="{{ event.card_y+15 }}" width="70" height="28" rx="14" fill="{{ spec.theme.accent_color }}" opacity=".13"/>
+    <text x="{{ event.x+52 }}" y="{{ event.card_y+35 }}" text-anchor="middle" fill="{{ spec.theme.accent_color }}" font-size="15" font-weight="800">{{ event.obj.year }}</text>
+    <text x="{{ event.x+event.w/2 }}" y="{{ event.card_y+67 }}" text-anchor="middle" class="title-text">{% for line in event.label_lines %}<tspan x="{{ event.x+event.w/2 }}" dy="{{ 0 if loop.first else 20 }}">{{ line }}</tspan>{% endfor %}</text>
+    <text x="{{ event.x+event.w/2 }}" y="{{ event.card_y+101+(event.label_lines|length-1)*20 }}" text-anchor="middle" class="caption-text">{% for line in event.desc_lines %}<tspan x="{{ event.x+event.w/2 }}" dy="{{ 0 if loop.first else 15 }}">{{ line }}</tspan>{% endfor %}</text>
+  </g>{% endfor %}
+{% endblock %}

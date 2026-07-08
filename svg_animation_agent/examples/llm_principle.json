@@ -1,0 +1,28 @@
+{
+  "diagram_type": "concept",
+  "title": "大语言模型的基本原理",
+  "subtitle": "从文本输入到逐词生成的处理链",
+  "language": "zh",
+  "theme": {"style": "clean_academic", "primary_color": "#2563eb", "accent_color": "#f97316", "background": "#ffffff"},
+  "nodes": [], "edges": [], "timeline_events": [], "ratio_items": [],
+  "concept_blocks": [
+    {"id": "text_input", "label": "文本输入", "description": "用户提供自然语言上下文", "icon_prompt": "document with text lines"},
+    {"id": "tokenization", "label": "Tokenization", "description": "把文本切分为模型可处理的 token", "icon_prompt": "small token blocks"},
+    {"id": "embedding", "label": "Embedding", "description": "把 token 映射为连续向量", "icon_prompt": "vector points"},
+    {"id": "transformer_layers", "label": "Transformer Layers", "description": "通过注意力机制融合上下文信息", "icon_prompt": "transformer neural network"},
+    {"id": "next_token", "label": "Next-token Prediction", "description": "计算下一个 token 的概率分布", "icon_prompt": "probability chart"},
+    {"id": "generated_output", "label": "Generated Output", "description": "重复预测并拼接为最终文本", "icon_prompt": "generated document"}
+  ],
+  "animation_plan": [
+    {"stage": 1, "target_id": "text_input", "effect": "fade_in", "duration": 0.6, "explanation": "模型首先接收一段文本上下文。"},
+    {"stage": 2, "target_id": "tokenization", "effect": "fade_in", "duration": 0.6, "explanation": "分词器把文本转换为 token 序列。"},
+    {"stage": 3, "target_id": "embedding", "effect": "fade_in", "duration": 0.6, "explanation": "每个 token 被映射为可计算的向量。"},
+    {"stage": 4, "target_id": "transformer_layers", "effect": "pop_in", "duration": 0.8, "explanation": "多层 Transformer 利用注意力建模上下文关系。"},
+    {"stage": 5, "target_id": "next_token", "effect": "fade_in", "duration": 0.6, "explanation": "模型给出下一个 token 的概率。"},
+    {"stage": 6, "target_id": "generated_output", "effect": "fade_in", "duration": 0.6, "explanation": "逐步重复预测，最终形成连贯输出。"}
+  ],
+  "interaction": {"mode": "step_click", "enable_hover": true, "enable_autoplay": true},
+  "layout": {"strategy": "pipeline_concept", "density": "normal", "avoid_overlap": true, "canvas_width": 1200, "canvas_height": 700},
+  "visual": {"template_style": "modern_card", "shape_style": "rounded_rect", "connector_style": "animated_path", "background_mode": "fallback", "decoration_level": "light"},
+  "summary": "大语言模型把文本转换为向量，经 Transformer 建模上下文，再以逐 token 预测方式生成文本。"
+}

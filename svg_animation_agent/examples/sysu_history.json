@@ -1,0 +1,27 @@
+{
+  "diagram_type": "timeline",
+  "title": "中山大学发展历程",
+  "subtitle": "以若干重要阶段概览学校发展",
+  "language": "zh",
+  "theme": {"style": "clean_academic", "primary_color": "#2563eb", "accent_color": "#f97316", "background": "#ffffff"},
+  "nodes": [], "edges": [],
+  "timeline_events": [
+    {"id": "event_1924", "year": "1924", "label": "国立广东大学成立", "description": "孙中山先生整合广州地区多所学校创办国立广东大学。"},
+    {"id": "event_1926", "year": "1926", "label": "定名国立中山大学", "description": "学校更名为国立中山大学，以纪念孙中山先生。"},
+    {"id": "event_1952", "year": "1952", "label": "院系调整", "description": "全国院系调整期间，学校学科与组织结构发生重要变化。"},
+    {"id": "event_2001", "year": "2001", "label": "两校合并", "description": "中山大学与中山医科大学合并，形成综合性学科布局。"},
+    {"id": "event_today", "year": "至今", "label": "多校区协同发展", "description": "学校持续推进文理医工农艺综合发展与多校区建设。"}
+  ],
+  "ratio_items": [], "concept_blocks": [],
+  "animation_plan": [
+    {"stage": 1, "target_id": "event_1924", "effect": "pop_in", "duration": 0.6, "explanation": "1924 年，国立广东大学成立。"},
+    {"stage": 2, "target_id": "event_1926", "effect": "pop_in", "duration": 0.6, "explanation": "1926 年，学校定名国立中山大学。"},
+    {"stage": 3, "target_id": "event_1952", "effect": "pop_in", "duration": 0.6, "explanation": "1952 年院系调整改变了学校学科结构。"},
+    {"stage": 4, "target_id": "event_2001", "effect": "pop_in", "duration": 0.6, "explanation": "2001 年两校合并，综合实力进一步增强。"},
+    {"stage": 5, "target_id": "event_today", "effect": "pop_in", "duration": 0.6, "explanation": "今天，中山大学以综合性学科布局持续发展。"}
+  ],
+  "interaction": {"mode": "step_click", "enable_hover": true, "enable_autoplay": true},
+  "layout": {"strategy": "timeline_alternating", "density": "normal", "avoid_overlap": true, "canvas_width": 1200, "canvas_height": 700},
+  "visual": {"template_style": "academic", "shape_style": "rounded_rect", "connector_style": "dashed", "background_mode": "fallback", "decoration_level": "light"},
+  "summary": "中山大学从国立广东大学起步，历经更名、院系调整与合并，逐步形成综合性办学格局。"
+}

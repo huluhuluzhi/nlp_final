@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+
+# Environment
+.env
+.venv/
+venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated outputs (keep .gitkeep placeholders)
+outputs/svg/*
+!outputs/svg/.gitkeep
+outputs/html/*
+!outputs/html/.gitkeep
+outputs/json/*
+!outputs/json/.gitkeep
+outputs/icons/*
+!outputs/icons/.gitkeep
+outputs/logs/*
+!outputs/logs/.gitkeep
+outputs/backgrounds/*
+!outputs/backgrounds/.gitkeep
+outputs/screenshots/*
+!outputs/screenshots/.gitkeep

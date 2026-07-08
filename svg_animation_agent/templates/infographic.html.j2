@@ -1,0 +1,6 @@
+{% extends "base.html.j2" %}
+{% block svg_content %}
+  <g id="infographic-composition" data-scene="{{ scene_key }}" data-composition="{{ composition_type }}">
+    {{ svg_markup | safe }}
+  </g>
+{% endblock %}

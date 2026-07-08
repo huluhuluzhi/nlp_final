@@ -1,0 +1,24 @@
+{
+  "diagram_type": "concept",
+  "title": "通俗理解词向量",
+  "subtitle": "把词语变成语义空间中的坐标",
+  "language": "zh",
+  "theme": {"style": "clean_academic", "primary_color": "#2563eb", "accent_color": "#f97316", "background": "#ffffff"},
+  "nodes": [], "edges": [], "timeline_events": [], "ratio_items": [],
+  "concept_blocks": [
+    {"id": "word_to_vector", "label": "词语变向量", "description": "每个词被表示为一组可计算的数字", "icon_prompt": "word converting to vector"},
+    {"id": "semantic_distance", "label": "距离表示相似", "description": "猫与狗比猫与汽车在空间中更接近", "icon_prompt": "clustered semantic points"},
+    {"id": "vector_relation", "label": "方向表达关系", "description": "向量的偏移方向可以编码语义关系", "icon_prompt": "vector arrow between points"},
+    {"id": "downstream_tasks", "label": "服务下游任务", "description": "可用于分类、检索、推荐和问答", "icon_prompt": "connected application grid"}
+  ],
+  "animation_plan": [
+    {"stage": 1, "target_id": "word_to_vector", "effect": "fade_in", "duration": 0.7, "explanation": "先把词语转换为向量坐标。"},
+    {"stage": 2, "target_id": "semantic_distance", "effect": "pop_in", "duration": 0.8, "explanation": "语义相近的词会在空间中聚成一簇。"},
+    {"stage": 3, "target_id": "vector_relation", "effect": "draw_line", "duration": 0.8, "explanation": "向量方向还能表示词语间的语义关系。"},
+    {"stage": 4, "target_id": "downstream_tasks", "effect": "fade_in", "duration": 0.7, "explanation": "这些向量为分类、检索和问答提供数值特征。"}
+  ],
+  "interaction": {"mode": "step_click", "enable_hover": true, "enable_autoplay": true},
+  "layout": {"strategy": "semantic_space", "density": "spacious", "avoid_overlap": true, "canvas_width": 1200, "canvas_height": 700},
+  "visual": {"template_style": "soft_gradient", "shape_style": "pill", "connector_style": "dashed", "background_mode": "fallback", "decoration_level": "medium"},
+  "summary": "词向量把离散词语放进连续空间，使语义相似度和关系能够被计算。"
+}

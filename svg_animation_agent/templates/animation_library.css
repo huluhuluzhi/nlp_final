@@ -1,0 +1,30 @@
+/* Low-risk editorial animation library; no card/text translation or scaling. */
+body.static-full .anim-target,body.static-full .visible-in-static{opacity:1!important;transform:none!important;animation:none!important}
+body.static-full .anim-path-draw,body.static-full .anim-dash-flow{stroke-dashoffset:0!important}
+body.static-full .anim-line-grow,body.static-full .anim-bar-grow,body.static-full .anim-steam-rise,body.static-full .anim-fade-soft{opacity:1!important;transform:none!important;animation:none!important}
+body.demo-mode .anim-target{opacity:.14;pointer-events:none}
+body.demo-mode .anim-target.revealed{opacity:1;pointer-events:auto}
+body.demo-mode .anim-target.current-focus{filter:drop-shadow(0 0 2px rgba(205,111,71,.28))}
+.transition-smooth{transition:opacity .55s ease,filter .35s ease,stroke .35s ease;transform-box:fill-box;transform-origin:center}
+.hover-highlight:hover,.focus-highlight{filter:drop-shadow(0 0 2px rgba(205,111,71,.28))}
+@keyframes drawPath{to{stroke-dashoffset:0}}
+@keyframes dashFlow{to{stroke-dashoffset:-36}}
+@keyframes dashFlowUnit{to{stroke-dashoffset:-.28}}
+@keyframes lineGrow{to{transform:scaleX(1)}}
+@keyframes lineGrowY{to{transform:scaleY(1)}}
+@keyframes barGrow{to{transform:scaleX(1)}}
+@keyframes steamRise{0%{opacity:0;transform:translateY(0)}40%{opacity:.45}100%{opacity:0;transform:translateY(-18px)}}
+@keyframes fadeSoft{to{opacity:1}}
+@keyframes strokeFocus{0%,100%{stroke-width:1.2;stroke-opacity:.72}50%{stroke-width:2.1;stroke-opacity:1;stroke:#CD6F47}}
+.anim-path-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawPath 1.8s ease-in-out forwards}
+.anim-dash-flow{stroke-dasharray:8 10;animation:dashFlow 2.4s linear infinite}
+.anim-dash-flow[pathLength="1"]{stroke-dasharray:.06 .08;animation-name:dashFlowUnit}
+.anim-line-grow{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:lineGrow 1.2s ease-out forwards}
+.anim-line-grow[data-grow-axis="y"]{transform-origin:center top;transform:scaleY(0);animation-name:lineGrowY}
+.anim-bar-grow,.ratio-grow{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:barGrow 1.25s ease-out forwards}
+.anim-steam-rise{transform-box:fill-box;transform-origin:center bottom;animation:steamRise 3.6s ease-in-out infinite}
+.anim-fade-soft{opacity:0;animation:fadeSoft 1s ease-out forwards}
+.anim-stroke-focus{animation:strokeFocus 1.5s ease-in-out forwards}
+.ease-linear{animation-timing-function:linear!important}.ease-in{animation-timing-function:ease-in!important}.ease-out{animation-timing-function:ease-out!important}.ease-in-out{animation-timing-function:ease-in-out!important}
+.delay-100{animation-delay:.1s!important}.delay-200{animation-delay:.2s!important}.delay-300{animation-delay:.3s!important}.delay-500{animation-delay:.5s!important}.delay-700{animation-delay:.7s!important}.delay-1000{animation-delay:1s!important}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}

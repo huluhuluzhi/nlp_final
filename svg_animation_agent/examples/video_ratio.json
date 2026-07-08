@@ -1,0 +1,23 @@
+{
+  "diagram_type": "ratio_chart",
+  "title": "短视频平台视频数量关系",
+  "subtitle": "以 Kuaishou 为基准值 1",
+  "language": "en",
+  "theme": {"style": "clean_academic", "primary_color": "#2563eb", "accent_color": "#f97316", "background": "#ffffff"},
+  "nodes": [], "edges": [], "timeline_events": [],
+  "ratio_items": [
+    {"id": "kuaishou", "label": "Kuaishou", "value": 1, "description": "Baseline: Kuaishou = 1"},
+    {"id": "tiktok", "label": "TikTok", "value": 2, "description": "TikTok has 2 times as many videos as Kuaishou"},
+    {"id": "youtube", "label": "YouTube", "value": 20, "description": "YouTube has 10 times as many videos as TikTok"}
+  ],
+  "concept_blocks": [],
+  "animation_plan": [
+    {"stage": 1, "target_id": "kuaishou", "effect": "grow_bar", "duration": 0.8, "explanation": "Set Kuaishou as the baseline: 1."},
+    {"stage": 2, "target_id": "tiktok", "effect": "grow_bar", "duration": 0.8, "explanation": "TikTok is 2 times Kuaishou, so its value is 2."},
+    {"stage": 3, "target_id": "youtube", "effect": "grow_bar", "duration": 1.0, "explanation": "YouTube is 10 times TikTok: 10 × 2 = 20."}
+  ],
+  "interaction": {"mode": "step_click", "enable_hover": true, "enable_autoplay": true},
+  "layout": {"strategy": "ratio_bars", "density": "normal", "avoid_overlap": true, "canvas_width": 1200, "canvas_height": 700},
+  "visual": {"template_style": "minimal_line", "shape_style": "rounded_rect", "connector_style": "straight", "background_mode": "fallback", "decoration_level": "light"},
+  "summary": "YouTube : TikTok : Kuaishou = 20 : 2 : 1."
+}
